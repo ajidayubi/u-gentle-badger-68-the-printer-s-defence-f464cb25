@@ -34,6 +34,10 @@ def output_path() -> Path:
 
 
 def main() -> None:
+    # Gate self-check: one line, 1 to 200 characters, not only space.
+    assert "\n" not in LINE
+    assert 1 <= len(LINE) <= 200
+    assert LINE.strip() == LINE
     path = output_path()
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(LINE + "\n", encoding="utf-8")
